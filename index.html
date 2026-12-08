@@ -1,399 +1,59 @@
-!DOCTYPE html>
-
+<!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>VELLORA BELLINI | Elegância sem excessos</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-
+<meta name="description" content="Vellora Bellini — semijoias com elegância em cada detalhe.">
+<title>Vellora Bellini | Semijoias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-:root{--gold:#b69a65;--black:#191916;--cream:#f7f5ef}
-
-body{font-family:Montserrat,sans-serif;color:var(--black)}
-
-a{text-decoration:none;color:inherit}
-
-button{cursor:pointer;font-family:inherit}
-
-.top{background:var(--black);color:white;text-align:center;padding:11px;font-size:10px;letter-spacing:2px}
-
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 6%;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
-
-.logo{font:600 29px 'Cormorant Garamond',serif;letter-spacing:3px}
-
-.logo span{color:var(--gold)}
-
-nav{display:flex;gap:22px;font-size:10px;letter-spacing:1px}
-
-nav a:hover{color:var(--gold)}
-
-.icons button{background:none;border:0;font-size:19px;margin-left:12px}
-
-.hero{min-height:570px;background:linear-gradient(90deg,#171714aa,#17171420),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1800') center/cover;display:flex;align-items:center;padding:8%;color:white}
-
-.hero-content{max-width:520px}
-
-.eyebrow{letter-spacing:4px;font-size:10px;color:#e5d0a5}
-
-.hero h1{font:400 65px 'Cormorant Garamond',serif;margin:22px 0}
-
-.hero p{font-size:12px;line-height:2;max-width:400px}
-
-.btn{display:inline-block;background:var(--gold);color:white;padding:16px 27px;margin-top:28px;font-size:10px;letter-spacing:2px;border:1px solid var(--gold)}
-
-.btn:hover{background:transparent}
-
-.section{padding:80px 7%}
-
-.heading{text-align:center;margin-bottom:40px}
-
-.heading small{color:var(--gold);font-size:10px;letter-spacing:3px}
-
-.heading h2{font:42px 'Cormorant Garamond',serif;margin-top:10px}
-
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-
-.category{height:290px;position:relative;overflow:hidden}
-
-.category img{width:100%;height:100%;object-fit:cover;transition:.4s}
-
-.category:hover img{transform:scale(1.05)}
-
-.category div{position:absolute;bottom:0;width:100%;padding:35px 10px 20px;text-align:center;color:white;background:linear-gradient(transparent,#0009)}
-
-.category h3{font:27px 'Cormorant Garamond',serif}
-
-.search{text-align:center;background:var(--cream);padding:22px}
-
-.search input{width:min(400px,90%);padding:14px;border:1px solid #ddd}
-
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-
-.product{text-align:center}
-
-.photo{height:280px;background:var(--cream)}
-
-.photo img{width:100%;height:100%;object-fit:cover}
-
-.info{padding:16px 5px}
-
-.info small{color:var(--gold);font-size:9px;letter-spacing:2px}
-
-.info h3{font:24px 'Cormorant Garamond',serif;margin:9px}
-
-.price{font-size:12px}
-
-.add{padding:12px 16px;margin-top:12px;background:white;border:1px solid var(--gold);font-size:9px;letter-spacing:1px}
-
-.add:hover{background:var(--black);color:white}
-
-.story{background:var(--cream);padding:75px 9%;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-
-.story img{width:100%;height:400px;object-fit:cover}
-
-.story h2{font:45px 'Cormorant Garamond',serif;margin:18px 0}
-
-.story p{font-size:12px;line-height:2.2;color:#666}
-
-.news{background:#ebe7dd;text-align:center;padding:65px 15px}
-
-.news h2{font:38px 'Cormorant Garamond',serif}
-
-.news p{font-size:11px;margin:15px}
-
-.news input{padding:15px;border:1px solid #ccc}
-
-.news button{padding:16px;background:var(--black);color:white;border:0}
-
-footer{background:var(--black);color:white;padding:55px 8% 25px}
-
-.footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-
-footer h3{font:29px 'Cormorant Garamond',serif;letter-spacing:3px}
-
-footer h4{font-size:10px;color:var(--gold);margin-bottom:15px}
-
-footer p,footer a{display:block;color:#ccc;font-size:10px;line-height:2.5}
-
-.copy{text-align:center;border-top:1px solid #444;margin-top:30px;padding-top:20px;font-size:9px;color:#aaa}
-
-.cart{position:fixed;right:-420px;top:0;width:min(390px,100%);height:100vh;background:white;z-index:20;padding:25px;box-shadow:-5px 0 25px #0002;transition:.3s;overflow:auto}
-
-.cart.open{right:0}
-
-.cart-head{display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:20px}
-
-.cart-head h2{font:28px 'Cormorant Garamond',serif}
-
-.close{background:none;border:0;font-size:25px}
-
-.item{padding:18px 0;border-bottom:1px solid #eee;font-size:12px}
-
-.item button{display:block;margin-top:8px;border:0;background:none;color:#a44}
-
-.total{margin-top:25px}
-
-.checkout{width:100%;padding:16px;background:var(--black);color:white;border:0;margin-top:20px}
-
-.whatsapp{position:fixed;bottom:20px;right:20px;background:#277b53;color:white;padding:15px 20px;border-radius:30px;font-size:11px;z-index:8}
-
-@media(max-width:800px){
-
-header{flex-wrap:wrap;gap:15px;padding:18px 5%}
-
-.logo{font-size:23px}
-
-nav{order:3;width:100%;overflow:auto;padding:10px 0}
-
-.hero{min-height:470px}
-
-.hero h1{font-size:48px}
-
-.categories{grid-template-columns:repeat(2,1fr)}
-
-.category{height:230px}
-
-.products{grid-template-columns:repeat(2,1fr);gap:12px}
-
-.photo{height:210px}
-
-.story{grid-template-columns:1fr}
-
-.story img{height:300px}
-
-.footer{grid-template-columns:1fr 1fr}
-
-}
-
+:root{--ink:#51483e;--muted:#887d70;--gold:#b79a70;--cream:#fbf8f2;--sand:#eee5d8;--line:#e9e0d4;--white:#fffdfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--ink);font-family:Montserrat,Arial,sans-serif;font-weight:300}button,a{font:inherit}a{color:inherit;text-decoration:none}.announcement{background:#b69a76;color:#fffaf2;text-align:center;padding:9px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase}.header{height:auto;min-height:86px;padding:18px 5.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px;background:#fffdfa;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;min-width:210px}.monogram{width:38px;height:38px;border:1px solid #c4ad8e;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:#9b8060}.brand-name{font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:2.1px;white-space:nowrap}.brand-sub{font-size:7px;letter-spacing:3px;color:#a9957c;margin-top:2px;text-align:center}.nav{display:flex;gap:26px;align-items:center;justify-content:center;flex:1}.nav a{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#756b60}.nav a:hover{color:#b18f64}.actions{display:flex;gap:15px;align-items:center}.icon-btn{border:0;background:none;color:#776b5d;cursor:pointer;font-size:19px;padding:4px}.cart-count{font-size:10px;vertical-align:top;color:#a98c68}.hero{min-height:480px;display:grid;place-items:center;text-align:center;padding:60px 20px;background:linear-gradient(90deg,rgba(248,240,228,.50),rgba(248,240,228,.20)),url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;position:relative}.hero:before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.58);pointer-events:none}.hero-inner{position:relative;max-width:690px}.eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:#927b60}.hero h1{font:300 clamp(42px,7vw,76px)/.98 'Cormorant Garamond',serif;letter-spacing:2px;margin:18px 0 15px;color:#685746}.hero p{font:italic 20px 'Cormorant Garamond',serif;color:#796b5b}.button{display:inline-block;background:#a98b66;color:#fffaf3;padding:14px 29px;font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid #a98b66;cursor:pointer;transition:.2s}.button:hover{background:#806b50}.button-outline{background:transparent;color:#8f7658}.section{padding:76px 6%}.section-heading{text-align:center;margin:0 auto 35px}.section-heading .eyebrow{margin-bottom:10px}.section-heading h2{font:400 38px 'Cormorant Garamond',serif;margin:0;color:#625447}.section-heading p{font:italic 17px 'Cormorant Garamond',serif;color:#9b8b78;margin:8px 0}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:1200px;margin:auto}.category{height:245px;position:relative;overflow:hidden;background:#eee4d7}.category img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.category:hover img{transform:scale(1.05)}.category span{position:absolute;bottom:0;left:0;right:0;padding:17px;text-align:center;background:rgba(255,253,249,.88);font:22px 'Cormorant Garamond',serif;letter-spacing:1px}.products{background:#faf7f1}.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1200px;margin:auto}.product-card{background:#fff;position:relative}.product-image{height:260px;background:#f0e9df;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.product-card:hover img{transform:scale(1.04)}.product-info{text-align:center;padding:16px 8px 22px}.product-info h3{font:22px 'Cormorant Garamond',serif;margin:0 0 7px}.product-info p{font-size:10px;color:#9b8f82;letter-spacing:1px;margin:0 0 8px}.price{font-size:12px;color:#806b50;letter-spacing:1px}.add{display:block;margin:12px auto 0;border:1px solid #c8b59c;background:transparent;color:#806b50;padding:9px 14px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.add:hover{background:#a98b66;color:white}.story{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;max-width:1100px;margin:auto}.story-photo{height:420px;background:url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85') center/cover}.story-copy h2{font:400 42px 'Cormorant Garamond',serif;margin:10px 0 18px}.story-copy p{font-size:12px;line-height:2.1;color:#82786d}.story-copy .button{margin-top:15px}.banner{padding:66px 20px;text-align:center;background:#eee5d9}.banner h2{font:italic 34px 'Cormorant Garamond',serif;margin:0 0 8px}.banner p{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#887a68}.policies{background:#fbf8f3}.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1100px;margin:auto}.policy{padding:24px;border:1px solid var(--line);background:#fffdfa}.policy h3{font:25px 'Cormorant Garamond',serif;margin:0 0 12px}.policy p,.policy li{font-size:11px;line-height:1.9;color:#82786d}.policy ul{padding-left:17px}.footer{background:#eee7dc;padding:50px 6% 25px}.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1150px;margin:auto}.footer h3{font:24px 'Cormorant Garamond',serif;margin:0 0 13px}.footer p,.footer a{display:block;font-size:10px;line-height:2;color:#7e7468}.footer-bottom{text-align:center;border-top:1px solid #dcd0c0;margin-top:35px;padding-top:18px;font-size:9px;letter-spacing:1px;color:#9a8b79}.mobile-menu{display:none}
+#cartPanel{position:fixed;right:0;top:0;height:100%;width:min(390px,92vw);background:#fffdfa;z-index:30;box-shadow:-8px 0 30px #0002;padding:25px;transform:translateX(110%);transition:.3s;overflow:auto}#cartPanel.open{transform:translateX(0)}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.cart-head h2{font:30px 'Cormorant Garamond',serif;margin:0}.cart-line{display:flex;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid var(--line);font-size:11px}.cart-total{display:flex;justify-content:space-between;margin:25px 0;font-size:13px}.empty{font:italic 18px 'Cormorant Garamond',serif;color:#948574;padding:30px 0}.search-box{display:none;padding:15px 6%;border-bottom:1px solid var(--line)}.search-box.show{display:block}.search-box input{width:100%;padding:12px;border:1px solid var(--line);background:#fffdfa;font:12px Montserrat}
+@media(max-width:850px){.header{padding:14px 4%;flex-wrap:wrap}.nav{order:3;flex-basis:100%;gap:13px;overflow:auto;justify-content:flex-start;padding:8px 0}.nav a{font-size:8px;white-space:nowrap}.brand{min-width:0}.brand-name{font-size:17px}.category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}.category{height:200px}.product-image{height:220px}.story{grid-template-columns:1fr}.story-photo{height:300px}.policy-grid{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr 1fr}.footer-main>div:first-child{grid-column:1/-1}.hero{min-height:390px}}
+@media(max-width:420px){.product-grid{gap:10px}.product-image{height:180px}.section{padding:55px 5%}.category{height:165px}.category span{font-size:19px}.actions{gap:8px}}
 </style>
-
 </head>
-
 <body>
-
-<div class="top">UMA EXPERIÊNCIA DE ELEGÂNCIA E SOFISTICAÇÃO</div>
-
-<header>
-
-<a class="logo" href="#">VELLORA <span>BELLINI</span></a>
-
-<nav>
-
-<a href="#inicio">INÍCIO</a>
-
-<a href="#colecoes">COLEÇÕES</a>
-
-<a href="#produtos">PRODUTOS</a>
-
-<a href="#marca">A MARCA</a>
-
-<a href="#contato">CONTATO</a>
-
-</nav>
-
-<div class="icons">
-
-<button onclick="document.getElementById('busca').scrollIntoView()">⌕</button>
-
-<button onclick="abrir()">♡ <span id="quantidade">0</span></button>
-
-</div>
-
+<div class="announcement">Elegância em cada detalhe · Frete grátis em compras acima de R$ 250</div>
+<header class="header">
+  <a class="brand" href="#inicio"><span class="monogram">VB</span><span><span class="brand-name">VELLORA BELLINI</span><span class="brand-sub">SEMIJOIAS</span></span></a>
+  <nav class="nav">
+    <a href="#inicio">Início</a><a href="#colecoes">Coleções</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a><a href="#trocas">Trocas</a><a href="#entrega">Entrega</a>
+  </nav>
+  <div class="actions"><button class="icon-btn" aria-label="Pesquisar" onclick="toggleSearch()">⌕</button><button class="icon-btn" aria-label="Carrinho" onclick="toggleCart()">♧ <span class="cart-count" id="cartCount">0</span></button></div>
 </header>
-
-<section class="hero" id="inicio">
-
-<div class="hero-content">
-
-<span class="eyebrow">VELLORA BELLINI · ESSÊNCIA ATEMPORAL</span>
-
-<h1>A beleza está nos detalhes.</h1>
-
-<p>Joias que traduzem personalidade, delicadeza e elegância. Para mulheres singulares.</p>
-
-<a class="btn" href="#produtos">DESCUBRA A COLEÇÃO</a>
-
-</div>
-
-</section>
-
-<section class="section" id="colecoes">
-
-<div class="heading"><small>DESCUBRA NOSSO UNIVERSO</small><h2>Nossas coleções</h2></div>
-
-<div class="categories">
-
-<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"><div><h3>Colares</h3></div></a>
-
-<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700"><div><h3>Brincos</h3></div></a>
-
-<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"><div><h3>Pulseiras</h3></div></a>
-
-<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700"><div><h3>Anéis</h3></div></a>
-
-</div>
-
-</section>
-
-<div class="search" id="busca"><input id="pesquisa" placeholder="Buscar uma peça especial..." oninput="filtrar()"></div>
-
-<section class="section" id="produtos">
-
-<div class="heading"><small>SELEÇÃO VELLORA</small><h2>Peças selecionadas</h2></div>
-
-<div class="products">
-
-<article class="product" data-name="Colar Riviera">
-
-<div class="photo"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700"></div>
-
-<div class="info"><small>COLEÇÃO RIVIERA</small><h3>Colar Riviera</h3><div class="price">R$ 189,90</div><button class="add" onclick="adicionar('Colar Riviera',189.90)">ADICIONAR À SACOLA</button></div>
-
-</article>
-
-<article class="product" data-name="Brinco Elegance">
-
-<div class="photo"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700"></div>
-
-<div class="info"><small>ESSENCIAIS</small><h3>Brinco Elegance</h3><div class="price">R$ 89,90</div><button class="add" onclick="adicionar('Brinco Elegance',89.90)">ADICIONAR À SACOLA</button></div>
-
-</article>
-
-<article class="product" data-name="Pulseira Dourada">
-
-<div class="photo"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"></div>
-
-<div class="info"><small>CLÁSSICOS</small><h3>Pulseira Dourada</h3><div class="price">R$ 119,90</div><button class="add" onclick="adicionar('Pulseira Dourada',119.90)">ADICIONAR À SACOLA</button></div>
-
-</article>
-
-<article class="product" data-name="Anel Clássico">
-
-<div class="photo"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700"></div>
-
-<div class="info"><small>ATEMPORAIS</small><h3>Anel Clássico</h3><div class="price">R$ 99,90</div><button class="add" onclick="adicionar('Anel Clássico',99.90)">ADICIONAR À SACOLA</button></div>
-
-</article>
-
-</div>
-
-</section>
-
-<section class="story" id="marca">
-
-<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1000" alt="Detalhes de joias">
-
-<div><small style="letter-spacing:3px;color:#aa8b54">NOSSA ESSÊNCIA</small><h2>Elegância que atravessa o tempo.</h2><p>A Vellora Bellini nasce da admiração pela beleza dos detalhes e pela elegância sem excessos. Inspirada no romantismo europeu, nossa marca celebra mulheres singulares que encontram na delicadeza uma forma de expressão.</p><p style="margin-top:15px">Mais do que acessórios, detalhes que contam histórias.</p><a class="btn" href="#produtos">CONHEÇA NOSSAS PEÇAS</a></div>
-
-</section>
-
-<section class="news">
-
-<h2>Faça parte do universo Vellora</h2>
-
-<p>Receba novidades, lançamentos e inspirações.</p>
-
-<form onsubmit="event.preventDefault();alert('Obrigada por se inscrever!')">
-
-<input type="email" placeholder="Seu melhor e-mail" required>
-
-<button>INSCREVER-SE</button>
-
-</form>
-
-</section>
-
-<footer id="contato">
-
-<div class="footer">
-
-<div><h3>VELLORA BELLINI</h3><p>Um toque de romance, uma essência eterna.</p><p>Elegância sem excessos.</p></div>
-
-<div><h4>INSTITUCIONAL</h4><a href="#marca">Nossa história</a><a href="#colecoes">Coleções</a><a href="#produtos">Produtos</a></div>
-
-<div><h4>ATENDIMENTO</h4><a href="https://instagram.com/vellorabellini" target="_blank">Instagram</a><a href="mailto:contato@vellorabellini.com">E-mail</a></div>
-
-</div>
-
-<div class="copy">©️ 2026 VELLORA BELLINI · TODOS OS DIREITOS RESERVADOS</div>
-
-</footer>
-
-<a class="whatsapp" href="https://wa.me/5500000000000" target="_blank">WhatsApp ✧</a>
-
-<aside class="cart" id="carrinho">
-
-<div class="cart-head"><h2>Sua sacola</h2><button class="close" onclick="fechar()">×</button></div>
-
-<div id="itens"><p style="padding:25px 0;font-size:12px">Sua sacola está vazia.</p></div>
-
-<div class="total">Total: <strong id="total">R$ 0,00</strong></div>
-
-<button class="checkout" onclick="finalizar()">FINALIZAR PEDIDO</button>
-
-</aside>
-
+<div class="search-box" id="searchBox"><input id="searchInput" placeholder="Buscar semijoias..." oninput="filterProducts()"></div>
+<main>
+<section class="hero" id="inicio"><div class="hero-inner"><div class="eyebrow">Uma beleza que permanece</div><h1>VELLORA BELLINI</h1><p>Elegância em cada detalhe.</p><a class="button" href="#colecoes">Descubra a coleção</a></div></section>
+<section class="section" id="colecoes"><div class="section-heading"><div class="eyebrow">O universo Vellora</div><h2>Escolha sua essência</h2><p>Peças que traduzem sua personalidade.</p></div>
+<div class="category-grid">
+<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80" alt="Colares"><span>Colares</span></a>
+<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80" alt="Brincos"><span>Brincos</span></a>
+<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Pulseiras"><span>Pulseiras</span></a>
+<a class="category" href="#produtos"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80" alt="Anéis"><span>Anéis</span></a>
+</div></section>
+<section class="section products" id="produtos"><div class="section-heading"><div class="eyebrow">Seleção especial</div><h2>Peças em destaque</h2><p>Clássicos para acompanhar todos os momentos.</p></div>
+<div class="product-grid" id="productGrid">
+<article class="product-card" data-name="Colar Riviera"><div class="product-image"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Colar Riviera"></div><div class="product-info"><h3>Colar Riviera</h3><p>COLEÇÃO ESSENCIAIS</p><div class="price">Consulte o valor</div><button class="add" onclick="addCart('Colar Riviera')">Adicionar à sacola</button></div></article>
+<article class="product-card" data-name="Brinco Pérola"><div class="product-image"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Brinco Pérola"></div><div class="product-info"><h3>Brinco Pérola</h3><p>COLEÇÃO CLÁSSICOS</p><div class="price">Consulte o valor</div><button class="add" onclick="addCart('Brinco Pérola')">Adicionar à sacola</button></div></article>
+<article class="product-card" data-name="Pulseira Dourada"><div class="product-image"><img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80" alt="Pulseira dourada"></div><div class="product-info"><h3>Pulseira Dourada</h3><p>COLEÇÃO ESSENCIAIS</p><div class="price">Consulte o valor</div><button class="add" onclick="addCart('Pulseira Dourada')">Adicionar à sacola</button></div></article>
+<article class="product-card" data-name="Anel Clássico"><div class="product-image"><img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80" alt="Anel clássico"></div><div class="product-info"><h3>Anel Clássico</h3><p>COLEÇÃO CLÁSSICOS</p><div class="price">Consulte o valor</div><button class="add" onclick="addCart('Anel Clássico')">Adicionar à sacola</button></div></article>
+</div></section>
+<section class="section" id="sobre"><div class="story"><div class="story-photo" role="img" aria-label="Detalhes de semijoias"></div><div class="story-copy"><div class="eyebrow">Nossa essência</div><h2>Sobre a loja</h2><p>A Vellora Bellini nasce da união entre a delicadeza clássica e o design contemporâneo. Uma seleção pensada para acompanhar diferentes momentos: do essencial do dia a dia aos detalhes que transformam um look.</p><p>Inspirada na elegância europeia e na beleza dos pequenos detalhes, nossa proposta é valorizar a personalidade de cada mulher com peças atemporais e cheias de significado.</p><a class="button button-outline" href="#colecoes">Conheça nossas peças</a></div></div></section>
+<section class="banner"><h2>Mais que semijoias, histórias.</h2><p>Vellora Bellini · Elegância em cada detalhe</p></section>
+<section class="section policies" id="trocas"><div class="section-heading"><div class="eyebrow">Informações importantes</div><h2>Política de troca</h2><p>Queremos que sua experiência seja especial.</p></div><div class="policy-grid"><article class="policy"><h3>Direito de arrependimento</h3><p>Em compras realizadas pela internet, você pode solicitar a devolução dentro do prazo legal de 7 dias corridos após o recebimento, conforme o Código de Defesa do Consumidor.</p></article><article class="policy"><h3>Como solicitar</h3><p>Entre em contato pelo nosso atendimento informando o número do pedido e o motivo da solicitação. Nossa equipe orientará os próximos passos.</p></article><article class="policy"><h3>Condições</h3><p>Para análise de troca ou devolução, a peça deve ser enviada com seus itens e embalagem recebidos. Casos de defeito serão avaliados conforme a legislação aplicável.</p></article></div></section>
+<section class="section" id="entrega"><div class="section-heading"><div class="eyebrow">Sua compra, com cuidado</div><h2>Entrega e pagamento</h2></div><div class="policy-grid"><article class="policy"><h3>Envio</h3><p>O prazo e o valor de entrega devem ser confirmados no atendimento antes da finalização do pedido.</p></article><article class="policy"><h3>Frete grátis</h3><p>Consulte as condições vigentes para compras a partir de R$ 250.</p></article><article class="policy"><h3>Pagamento</h3><p>As formas de pagamento serão confirmadas no atendimento. O carrinho desta versão é demonstrativo e ainda não processa pagamentos.</p></article></div></section>
+</main>
+<footer class="footer"><div class="footer-main"><div><h3>VELLORA BELLINI</h3><p>Elegância em cada detalhe.<br>Semijoias para mulheres singulares.</p></div><div><h3>Navegação</h3><a href="#colecoes">Coleções</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre a loja</a></div><div><h3>Atendimento</h3><a href="https://www.instagram.com/vellorabellini/" target="_blank" rel="noopener">@vellorabellini</a><a href="#trocas">Política de troca</a><a href="#entrega">Entrega e pagamento</a></div></div><div class="footer-bottom">© 2026 VELLORA BELLINI · TODOS OS DIREITOS RESERVADOS</div></footer>
+<aside id="cartPanel"><div class="cart-head"><h2>Sua sacola</h2><button class="icon-btn" onclick="toggleCart()">✕</button></div><div id="cartItems"><div class="empty">Sua sacola está vazia.</div></div><div class="cart-total"><strong>Total</strong><strong id="cartTotal">A consultar</strong></div><p style="font-size:10px;line-height:1.8;color:#8a7c6d">Esta é uma prévia visual. Para vender de verdade, será necessário conectar um checkout e cadastrar preços, estoque e frete.</p></aside>
 <script>
-
-let carrinho=[];
-
-function moeda(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
-
-function adicionar(nome,preco){carrinho.push({nome,preco});atualizar();abrir()}
-
-function atualizar(){
-
-document.getElementById('quantidade').textContent=carrinho.length;
-
-document.getElementById('itens').innerHTML=carrinho.length?
-
-carrinho.map((p,i)=>`<div class="item"><strong>${p.nome}</strong><br>${moeda(p.preco)}<br><button onclick="remover(${i})">REMOVER</button></div>`).join(''):
-
-'<p style="padding:25px 0;font-size:12px">Sua sacola está vazia.</p>';
-
-document.getElementById('total').textContent=moeda(carrinho.reduce((s,p)=>s+p.preco,0));
-
-}
-
-function remover(i){carrinho.splice(i,1);atualizar()}
-
-function abrir(){document.getElementById('carrinho').classList.add('open')}
-
-function fechar(){document.getElementById('carrinho').classList.remove('open')}
-
-function filtrar(){
-
-let termo=document.getElementById('pesquisa').value.toLowerCase();
-
-document.querySelectorAll('.product').forEach(p=>{p.style.display=p.dataset.name.toLowerCase().includes(termo)?'':'none'})
-
-}
-
-function finalizar(){
-
-if(!carrinho.length){alert('Adicione um produto à sacola primeiro.');return}
-
-let resumo=carrinho.map(p=>p.nome+' - '+moeda(p.preco)).join('\n');
-
-let total=carrinho.reduce((s,p)=>s+p.preco,0);
-
-let msg='Olá! Gostaria de fazer este pedido na Vellora Bellini:\n'+resumo+'\nTotal: '+moeda(total);
-
-window.open('https://wa.me/5500000000000?text='+encodeURIComponent(msg),'_blank')
-
-}
-
+let cart=[];function toggleCart(){document.getElementById('cartPanel').classList.toggle('open')}function toggleSearch(){document.getElementById('searchBox').classList.toggle('show');document.getElementById('searchInput').focus()}
+function addCart(name){cart.push(name);renderCart();document.getElementById('cartPanel').classList.add('open')}
+function renderCart(){document.getElementById('cartCount').textContent=cart.length;const el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<div class="empty">Sua sacola está vazia.</div>';return}el.innerHTML=cart.map((n,i)=>`<div class="cart-line"><span>${n}</span><button class="icon-btn" onclick="removeCart(${i})">×</button></div>`).join('');}
+function removeCart(i){cart.splice(i,1);renderCart()}
+function filterProducts(){const q=document.getElementById('searchInput').value.toLowerCase();document.querySelectorAll('.product-card').forEach(c=>c.style.display=c.dataset.name.toLowerCase().includes(q)?'':'none')}
 </script>
-
-</body>
-
-</html>
+</body></html>
